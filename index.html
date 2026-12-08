@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jenkins Academy | Learn CI/CD</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #1e293b;
+    line-height: 1.7;
+    transition: 0.3s;
+}
+
+body.dark {
+    background: #111827;
+    color: #e5e7eb;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #60a5fa;
+}
+
+.hero {
+    background: linear-gradient(120deg, #172554, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 85px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 650px;
+    margin: auto;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+h2 {
+    color: #2563eb;
+    margin-bottom: 20px;
+}
+
+body.dark h2 {
+    color: #60a5fa;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+body.dark .card {
+    background: #1f2937;
+    color: #e5e7eb;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.stage {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 18px;
+    border-radius: 8px;
+    min-width: 130px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.stage.active {
+    background: #fef08a;
+    color: #854d0e;
+}
+
+.stage.success {
+    background: #bbf7d0;
+    color: #166534;
+}
+
+.stage.failed {
+    background: #fecaca;
+    color: #991b1b;
+}
+
+pre {
+    background: #0f172a;
+    color: #93c5fd;
+    padding: 22px;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 14px;
+}
+
+#buildLog {
+    background: #0f172a;
+    color: #4ade80;
+    padding: 20px;
+    min-height: 120px;
+    border-radius: 8px;
+    margin-top: 20px;
+    white-space: pre-wrap;
+}
+
+.faq {
+    border-bottom: 1px solid #cbd5e1;
+    padding: 15px 0;
+}
+
+.question {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.answer {
+    display: none;
+    padding-top: 12px;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 30px;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">⚙ Jenkins Academy</div>
+
+    <nav>
+        <a href="#intro">Introduction</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#demo">Demo</a>
+        <a href="#faq">FAQ</a>
+    </nav>
+
+    <button onclick="toggleTheme()">🌙 Theme</button>
+</header>
+
+<section class="hero">
+    <h1>Welcome to Jenkins Automation</h1>
+
+    <p>
+        Understand how Jenkins automates software development,
+        continuous integration, testing and deployment.
+    </p>
+
+    <button onclick="document.getElementById('intro').scrollIntoView({behavior:'smooth'})">
+        Start Learning
+    </button>
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="container" id="intro">
+
+    <h2>1. What is Jenkins?</h2>
+
+    <div class="card">
+        <p>
+            Jenkins is an open-source automation server used
+            to automate repetitive software development tasks.
+        </p>
+
+        <p>
+            It is commonly used for Continuous Integration (CI)
+            and Continuous Delivery or Deployment (CD).
+        </p>
+
+        <p>
+            For example, when a developer uploads new code to GitHub,
+            Jenkins can automatically detect the change, download
+            the code, build the application, run tests and deploy it.
+        </p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>🔄 Continuous Integration</h3>
+            <p>
+                Automatically integrate code changes and
+                validate them through builds and tests.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🚀 Continuous Delivery</h3>
+            <p>
+                Automatically prepare tested software
+                for release, often with manual production approval.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>⚙ Automation</h3>
+            <p>
+                Reduce repetitive manual tasks through
+                automated jobs and pipelines.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ARCHITECTURE -->
+
+<section class="container" id="architecture">
+
+    <h2>2. Jenkins Architecture</h2>
+
+    <div class="card">
+        <p>
+            Jenkins commonly uses a controller-agent architecture.
+        </p>
+
+        <div class="pipeline">
+            <div class="stage">Jenkins Controller</div>
+            <div class="stage">Agent 1</div>
+            <div class="stage">Agent 2</div>
+            <div class="stage">Agent 3</div>
+        </div>
+
+        <p><strong>Controller:</strong> Manages jobs, schedules builds
+        and coordinates agents.</p>
+
+        <p><strong>Agents:</strong> Execute build and test tasks
+        assigned by the controller.</p>
+
+        <p>
+            Example: The controller assigns a Java application
+            build to Agent 1 and a testing task to Agent 2.
+        </p>
+    </div>
+</section>
+
+<!-- PIPELINE -->
+
+<section class="container" id="pipeline">
+
+    <h2>3. How a Jenkins Pipeline Works</h2>
+
+    <div class="card">
+
+        <p>
+            A typical CI/CD pipeline follows these stages:
+        </p>
+
+        <div class="pipeline">
+            <div class="stage">1. Git Checkout</div>
+            <div class="stage">2. Build</div>
+            <div class="stage">3. Test</div>
+            <div class="stage">4. Deploy</div>
+        </div>
+
+        <p>
+            A developer commits code to GitHub.
+            Jenkins retrieves the code, builds the application,
+            runs tests and deploys it if everything succeeds.
+        </p>
+
+    </div>
+</section>
+
+<!-- JENKINSFILE -->
+
+<section class="container" id="jenkinsfile">
+
+    <h2>4. Example Jenkinsfile</h2>
+
+    <div class="card">
+        <p>
+            A Jenkinsfile defines the steps Jenkins should
+            execute in a pipeline. This example uses
+            Declarative Pipeline syntax.
+        </p>
+
+<pre id="code">pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Downloading source code'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Building application'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Running tests'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying application'
+            }
+        }
+    }
+}</pre>
+
+        <button onclick="copyCode()">Copy Jenkinsfile</button>
+        <span id="copyMessage"></span>
+    </div>
+</section>
+
+<!-- INTERACTIVE BUILD DEMO -->
+
+<section class="container" id="demo">
+
+    <h2>5. Interactive Jenkins Build Simulator</h2>
+
+    <div class="card">
+
+        <p>
+            Click the button below to simulate a Jenkins
+            CI/CD pipeline execution.
+        </p>
+
+        <div class="pipeline">
+            <div class="stage" id="s1">Git Checkout</div>
+            <div class="stage" id="s2">Build</div>
+            <div class="stage" id="s3">Test</div>
+            <div class="stage" id="s4">Deploy</div>
+        </div>
+
+        <button id="runButton" onclick="runBuild()">
+            ▶ Run Jenkins Build
+        </button>
+
+        <button onclick="resetBuild()">
+            ↻ Reset
+        </button>
+
+        <div id="buildLog">
+            Waiting for build...
+        </div>
+
+    </div>
+</section>
+
+<!-- FAQ -->
+
+<section class="container" id="faq">
+
+    <h2>6. Frequently Asked Questions</h2>
+
+    <div class="card">
+
+        <div class="faq">
+            <div class="question" onclick="toggleFAQ(this)">
+                What is a Jenkins job?
+            </div>
+            <div class="answer">
+                A Jenkins job is a configured task that Jenkins
+                executes, such as building an application,
+                running tests or deploying software.
+            </div>
+        </div>
+
+        <div class="faq">
+            <div class="question" onclick="toggleFAQ(this)">
+                What is a Jenkins pipeline?
+            </div>
+            <div class="answer">
+                A pipeline is a sequence of automated steps
+                used to build, test and deliver software.
+            </div>
+        </div>
+
+        <div class="faq">
+            <div class="question" onclick="toggleFAQ(this)">
+                What is a Jenkins agent?
+            </div>
+            <div class="answer">
+                An agent is a machine or execution environment
+                that performs build tasks assigned by the controller.
+            </div>
+        </div>
+
+        <div class="faq">
+            <div class="question" onclick="toggleFAQ(this)">
+                Does Jenkins support Docker?
+            </div>
+            <div class="answer">
+                Yes. Jenkins can build Docker images and
+                interact with container environments using
+                appropriate tools and plugins.
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h3>Jenkins Academy</h3>
+    <p>Learn DevOps | Understand Automation | Build Your Skills</p>
+    <p>Educational demonstration website</p>
+</footer>
+
+<script>
+
+// DARK MODE
+
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+}
+
+// COPY JENKINSFILE
+
+function copyCode() {
+    const code = document.getElementById("code").innerText;
+
+    navigator.clipboard.writeText(code)
+        .then(() => {
+            document.getElementById("copyMessage").innerText =
+                "✓ Code copied!";
+        })
+        .catch(() => {
+            document.getElementById("copyMessage").innerText =
+                "Copy unavailable in this browser context.";
+        });
+}
+
+// BUILD SIMULATOR
+
+let running = false;
+
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function runBuild() {
+
+    if (running) return;
+
+    running = true;
+
+    const button = document.getElementById("runButton");
+    const log = document.getElementById("buildLog");
+
+    button.disabled = true;
+    button.innerText = "Build Running...";
+
+    resetStages();
+
+    const stages = [
+        "Git Checkout",
+        "Build",
+        "Test",
+        "Deploy"
+    ];
+
+    log.innerText = "Starting Jenkins pipeline...\n";
+
+    for (let i = 0; i < stages.length; i++) {
+
+        const stage = document.getElementById("s" + (i + 1));
+
+        stage.classList.add("active");
+
+        log.innerText +=
+            "\nRunning " + stages[i] + "...";
+
+        await sleep(1200);
+
+        stage.classList.remove("active");
+        stage.classList.add("success");
+
+        log.innerText += " SUCCESS ✓";
+    }
+
+    log.innerText +=
+        "\n\nBUILD SUCCESSFUL!";
+
+    button.disabled = false;
+    button.innerText = "▶ Run Jenkins Build";
+
+    running = false;
+}
+
+// RESET BUILD
+
+function resetStages() {
+    for (let i = 1; i <= 4; i++) {
+        const stage = document.getElementById("s" + i);
+
+        stage.classList.remove(
+            "active",
+            "success",
+            "failed"
+        );
+    }
+}
+
+function resetBuild() {
+
+    if (running) return;
+
+    resetStages();
+
+    document.getElementById("buildLog").innerText =
+        "Waiting for build...";
+}
+
+// FAQ ACCORDION
+
+function toggleFAQ(element) {
+
+    const answer = element.nextElementSibling;
+
+    if (answer.style.display === "block") {
+        answer.style.display = "none";
+    } else {
+        answer.style.display = "block";
+    }
+}
+
+</script>
+
+</body>
+</html>
+
