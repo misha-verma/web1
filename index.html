@@ -4,8 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Jenkins Academy | Learn CI/CD</title>
+<title>Jenkins Academy | DevOps Learning</title>
 
 <style>
 * {
@@ -14,36 +13,38 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background: #f4f7fb;
-    color: #1e293b;
+    background: #0b1120;
+    color: #e2e8f0;
     line-height: 1.7;
-    transition: 0.3s;
 }
 
-body.dark {
-    background: #111827;
-    color: #e5e7eb;
-}
+/* HEADER */
 
 header {
-    background: #172554;
-    color: white;
-    padding: 20px 8%;
+    background: #111827;
+    border-bottom: 1px solid #263449;
+    padding: 20px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
+    gap: 15px;
 }
 
 .logo {
     font-size: 24px;
     font-weight: bold;
+    color: #60a5fa;
 }
 
 nav a {
-    color: white;
+    color: #cbd5e1;
     text-decoration: none;
     margin: 10px;
     font-size: 14px;
@@ -53,23 +54,29 @@ nav a:hover {
     color: #60a5fa;
 }
 
+/* HERO */
+
 .hero {
-    background: linear-gradient(120deg, #172554, #2563eb);
-    color: white;
+    background: linear-gradient(135deg, #111827, #172554, #1e3a8a);
     text-align: center;
-    padding: 85px 20px;
+    padding: 100px 20px;
+    border-bottom: 1px solid #263449;
 }
 
 .hero h1 {
-    font-size: 42px;
-    margin-bottom: 15px;
+    font-size: 46px;
+    color: #ffffff;
+    margin-bottom: 20px;
 }
 
 .hero p {
     font-size: 18px;
-    max-width: 650px;
+    color: #cbd5e1;
+    max-width: 700px;
     margin: auto;
 }
+
+/* BUTTONS */
 
 button {
     background: #2563eb;
@@ -78,44 +85,59 @@ button {
     border: none;
     border-radius: 7px;
     cursor: pointer;
-    margin-top: 15px;
-    font-size: 15px;
+    margin: 15px 5px;
+    font-size: 14px;
+    transition: 0.3s;
 }
 
 button:hover {
-    background: #1d4ed8;
+    background: #3b82f6;
+    transform: translateY(-2px);
 }
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* CONTENT */
 
 .container {
     max-width: 1100px;
     margin: auto;
-    padding: 45px 20px;
+    padding: 55px 20px;
 }
 
 h2 {
-    color: #2563eb;
-    margin-bottom: 20px;
+    color: #60a5fa;
+    margin-bottom: 25px;
+    font-size: 27px;
 }
 
-body.dark h2 {
-    color: #60a5fa;
+h3 {
+    color: #93c5fd;
+    margin-bottom: 12px;
 }
 
 p {
     margin-bottom: 12px;
 }
 
+/* CARDS */
+
 .card {
-    background: white;
-    padding: 25px;
+    background: #172033;
+    border: 1px solid #29374d;
+    padding: 27px;
     border-radius: 12px;
-    margin-bottom: 20px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    margin-bottom: 22px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.2);
+    transition: 0.3s;
 }
 
-body.dark .card {
-    background: #1f2937;
-    color: #e5e7eb;
+.card:hover {
+    border-color: #3b82f6;
+    transform: translateY(-3px);
 }
 
 .grid {
@@ -124,93 +146,136 @@ body.dark .card {
     gap: 20px;
 }
 
+/* PIPELINE */
+
 .pipeline {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 12px;
-    margin: 25px 0;
+    gap: 14px;
+    margin: 30px 0;
 }
 
 .stage {
-    background: #dbeafe;
-    color: #1e40af;
-    padding: 18px;
-    border-radius: 8px;
-    min-width: 130px;
+    background: #1e293b;
+    border: 1px solid #475569;
+    color: #bfdbfe;
+    padding: 20px;
+    border-radius: 9px;
+    min-width: 135px;
     text-align: center;
     font-weight: bold;
+    transition: 0.3s;
 }
 
 .stage.active {
-    background: #fef08a;
-    color: #854d0e;
+    background: #713f12;
+    border-color: #eab308;
+    color: #fef08a;
 }
 
 .stage.success {
-    background: #bbf7d0;
-    color: #166534;
+    background: #14532d;
+    border-color: #22c55e;
+    color: #bbf7d0;
 }
 
 .stage.failed {
-    background: #fecaca;
-    color: #991b1b;
+    background: #7f1d1d;
+    border-color: #ef4444;
+    color: #fecaca;
 }
 
+/* CODE */
+
 pre {
-    background: #0f172a;
+    background: #080d18;
     color: #93c5fd;
-    padding: 22px;
+    padding: 25px;
+    border: 1px solid #29374d;
     border-radius: 10px;
     overflow-x: auto;
     font-size: 14px;
+    line-height: 1.8;
 }
+
+/* BUILD LOG */
 
 #buildLog {
-    background: #0f172a;
+    background: #080d18;
     color: #4ade80;
-    padding: 20px;
-    min-height: 120px;
-    border-radius: 8px;
+    border: 1px solid #29374d;
+    padding: 22px;
+    min-height: 130px;
+    border-radius: 9px;
     margin-top: 20px;
     white-space: pre-wrap;
+    font-family: monospace;
 }
 
+/* FAQ */
+
 .faq {
-    border-bottom: 1px solid #cbd5e1;
-    padding: 15px 0;
+    border-bottom: 1px solid #334155;
+    padding: 18px 0;
 }
 
 .question {
     cursor: pointer;
     font-weight: bold;
+    color: #93c5fd;
+}
+
+.question:hover {
+    color: #60a5fa;
 }
 
 .answer {
     display: none;
     padding-top: 12px;
+    color: #cbd5e1;
 }
 
+/* FOOTER */
+
 footer {
-    background: #172554;
-    color: white;
+    background: #111827;
+    border-top: 1px solid #29374d;
+    color: #94a3b8;
     text-align: center;
-    padding: 30px;
+    padding: 35px;
     margin-top: 30px;
 }
+
+footer h3 {
+    color: #60a5fa;
+}
+
+/* RESPONSIVE */
 
 @media(max-width: 700px) {
     header {
         flex-direction: column;
-        gap: 12px;
     }
 
     nav {
         text-align: center;
     }
 
+    nav a {
+        display: inline-block;
+    }
+
     .hero h1 {
-        font-size: 30px;
+        font-size: 32px;
+    }
+
+    .pipeline {
+        flex-direction: column;
+    }
+
+    .stage {
+        width: 100%;
     }
 }
 </style>
@@ -225,23 +290,24 @@ footer {
         <a href="#intro">Introduction</a>
         <a href="#architecture">Architecture</a>
         <a href="#pipeline">Pipeline</a>
+        <a href="#jenkinsfile">Jenkinsfile</a>
         <a href="#demo">Demo</a>
         <a href="#faq">FAQ</a>
     </nav>
-
-    <button onclick="toggleTheme()">🌙 Theme</button>
 </header>
 
+<!-- HERO -->
+
 <section class="hero">
-    <h1>Welcome to Jenkins Automation</h1>
+    <h1>Jenkins Automation Server</h1>
 
     <p>
         Understand how Jenkins automates software development,
-        continuous integration, testing and deployment.
+        Continuous Integration, testing and deployment.
     </p>
 
-    <button onclick="document.getElementById('intro').scrollIntoView({behavior:'smooth'})">
-        Start Learning
+    <button onclick="document.getElementById('intro').scrollIntoView()">
+        Explore Jenkins
     </button>
 </section>
 
@@ -249,7 +315,7 @@ footer {
 
 <section class="container" id="intro">
 
-    <h2>1. What is Jenkins?</h2>
+    <h2>01. What is Jenkins?</h2>
 
     <div class="card">
         <p>
@@ -263,9 +329,9 @@ footer {
         </p>
 
         <p>
-            For example, when a developer uploads new code to GitHub,
-            Jenkins can automatically detect the change, download
-            the code, build the application, run tests and deploy it.
+            When a developer uploads code to GitHub, Jenkins can
+            automatically retrieve the code, build the application,
+            execute tests and deploy the application.
         </p>
     </div>
 
@@ -282,8 +348,8 @@ footer {
         <div class="card">
             <h3>🚀 Continuous Delivery</h3>
             <p>
-                Automatically prepare tested software
-                for release, often with manual production approval.
+                Prepare tested software for release,
+                with optional manual production approval.
             </p>
         </div>
 
@@ -302,11 +368,11 @@ footer {
 
 <section class="container" id="architecture">
 
-    <h2>2. Jenkins Architecture</h2>
+    <h2>02. Jenkins Architecture</h2>
 
     <div class="card">
         <p>
-            Jenkins commonly uses a controller-agent architecture.
+            Jenkins commonly follows a controller-agent architecture.
         </p>
 
         <div class="pipeline">
@@ -321,11 +387,6 @@ footer {
 
         <p><strong>Agents:</strong> Execute build and test tasks
         assigned by the controller.</p>
-
-        <p>
-            Example: The controller assigns a Java application
-            build to Agent 1 and a testing task to Agent 2.
-        </p>
     </div>
 </section>
 
@@ -333,13 +394,11 @@ footer {
 
 <section class="container" id="pipeline">
 
-    <h2>3. How a Jenkins Pipeline Works</h2>
+    <h2>03. How a Jenkins Pipeline Works</h2>
 
     <div class="card">
 
-        <p>
-            A typical CI/CD pipeline follows these stages:
-        </p>
+        <p>A typical CI/CD pipeline follows these stages:</p>
 
         <div class="pipeline">
             <div class="stage">1. Git Checkout</div>
@@ -361,13 +420,12 @@ footer {
 
 <section class="container" id="jenkinsfile">
 
-    <h2>4. Example Jenkinsfile</h2>
+    <h2>04. Example Jenkinsfile</h2>
 
     <div class="card">
         <p>
-            A Jenkinsfile defines the steps Jenkins should
-            execute in a pipeline. This example uses
-            Declarative Pipeline syntax.
+            A Jenkinsfile defines the instructions Jenkins
+            executes in a pipeline.
         </p>
 
 <pre id="code">pipeline {
@@ -406,17 +464,17 @@ footer {
     </div>
 </section>
 
-<!-- INTERACTIVE BUILD DEMO -->
+<!-- BUILD SIMULATOR -->
 
 <section class="container" id="demo">
 
-    <h2>5. Interactive Jenkins Build Simulator</h2>
+    <h2>05. Interactive Jenkins Build Simulator</h2>
 
     <div class="card">
 
         <p>
-            Click the button below to simulate a Jenkins
-            CI/CD pipeline execution.
+            Run a simulated Jenkins pipeline and watch
+            each stage execute.
         </p>
 
         <div class="pipeline">
@@ -445,13 +503,13 @@ footer {
 
 <section class="container" id="faq">
 
-    <h2>6. Frequently Asked Questions</h2>
+    <h2>06. Frequently Asked Questions</h2>
 
     <div class="card">
 
         <div class="faq">
             <div class="question" onclick="toggleFAQ(this)">
-                What is a Jenkins job?
+                + What is a Jenkins job?
             </div>
             <div class="answer">
                 A Jenkins job is a configured task that Jenkins
@@ -462,7 +520,7 @@ footer {
 
         <div class="faq">
             <div class="question" onclick="toggleFAQ(this)">
-                What is a Jenkins pipeline?
+                + What is a Jenkins pipeline?
             </div>
             <div class="answer">
                 A pipeline is a sequence of automated steps
@@ -472,7 +530,7 @@ footer {
 
         <div class="faq">
             <div class="question" onclick="toggleFAQ(this)">
-                What is a Jenkins agent?
+                + What is a Jenkins agent?
             </div>
             <div class="answer">
                 An agent is a machine or execution environment
@@ -482,11 +540,11 @@ footer {
 
         <div class="faq">
             <div class="question" onclick="toggleFAQ(this)">
-                Does Jenkins support Docker?
+                + Does Jenkins support Docker?
             </div>
             <div class="answer">
                 Yes. Jenkins can build Docker images and
-                interact with container environments using
+                interact with container environments through
                 appropriate tools and plugins.
             </div>
         </div>
@@ -494,21 +552,13 @@ footer {
     </div>
 </section>
 
-<!-- FOOTER -->
-
 <footer>
-    <h3>Jenkins Academy</h3>
+    <h3>⚙ Jenkins Academy</h3>
     <p>Learn DevOps | Understand Automation | Build Your Skills</p>
     <p>Educational demonstration website</p>
 </footer>
 
 <script>
-
-// DARK MODE
-
-function toggleTheme() {
-    document.body.classList.toggle("dark");
-}
 
 // COPY JENKINSFILE
 
@@ -516,14 +566,14 @@ function copyCode() {
     const code = document.getElementById("code").innerText;
 
     navigator.clipboard.writeText(code)
-        .then(() => {
-            document.getElementById("copyMessage").innerText =
-                "✓ Code copied!";
-        })
-        .catch(() => {
-            document.getElementById("copyMessage").innerText =
-                "Copy unavailable in this browser context.";
-        });
+    .then(() => {
+        document.getElementById("copyMessage").innerText =
+            " ✓ Code copied!";
+    })
+    .catch(() => {
+        document.getElementById("copyMessage").innerText =
+            " Copy unavailable in this browser context.";
+    });
 }
 
 // BUILD SIMULATOR
@@ -574,8 +624,7 @@ async function runBuild() {
         log.innerText += " SUCCESS ✓";
     }
 
-    log.innerText +=
-        "\n\nBUILD SUCCESSFUL!";
+    log.innerText += "\n\nBUILD SUCCESSFUL!";
 
     button.disabled = false;
     button.innerText = "▶ Run Jenkins Build";
@@ -583,10 +632,12 @@ async function runBuild() {
     running = false;
 }
 
-// RESET BUILD
+// RESET
 
 function resetStages() {
+
     for (let i = 1; i <= 4; i++) {
+
         const stage = document.getElementById("s" + i);
 
         stage.classList.remove(
@@ -615,8 +666,10 @@ function toggleFAQ(element) {
 
     if (answer.style.display === "block") {
         answer.style.display = "none";
+        element.innerText = element.innerText.replace("−", "+");
     } else {
         answer.style.display = "block";
+        element.innerText = element.innerText.replace("+", "−");
     }
 }
 
